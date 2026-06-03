@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyPortfolio - Rizky Rahmaulana</title>
+    <style>
+        /* Variabel Warna Resmi UIR & Tema */
+        :root {
+            --primary-green: #155724; /* Hijau gelap khas logo UIR */
+            --accent-green: #28a745;
+            --bg-light: #f8f9fa;
+            --card-light: #ffffff;
+            --text-light: #333333;
+            --border-light: #e0e0e0;
+            
+            --bg-dark: #121212;
+            --card-dark: #1e1e1e;
+            --text-dark: #f0f0f0;
+            --border-dark: #333333;
+            
+            /* Default Mode (Light) */
+            --bg: var(--bg-light);
+            --card: var(--card-light);
+            --text: var(--text-light);
+            --border: var(--border-light);
+            --input-bg: #f1f3f5;
+        }
+
+        /* Mode Gelap aktif melalui JavaScript */
+        body.dark-theme {
+            --bg: var(--bg-dark);
+            --card: var(--card-dark);
+            --text: var(--text-dark);
+            --border: var(--border-dark);
+            --input-bg: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 40px;
+        }
+
+        /* Navbar Ringkas & Padat */
+        header {
+            background-color: var(--card);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-green);
+        }
+
+        /* Tombol Saklar Dark Mode */
+        .theme-btn {
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Kontainer Utama dengan Jarak Dekat */
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Kartu Profil Atas */
+        .hero-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .hero-card img {
+            width: 100px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .hero-text h2 {
+            color: var(--text);
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .hero-text p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Styling Kartu Section */
+        section {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .section-title {
+            color: var(--primary-green);
+            font-size: 18px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--primary-green);
+            display: inline-block;
+            padding-bottom: 2px;
+        }
+
+        section p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* Tabel Riwayat Pendidikan */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--primary-green);
+            color: white;
+            text-align: left;
+            padding: 10px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Form Kontak Hubungi Saya */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .submit-btn {
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-green);
+        }
+
+        /* Section To-Do List Interaktif Terbawah */
+        .todo-section {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .todo-section h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            text-align: center;
+            color: var(--primary-green);
+        }
+
+        .todo-form {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .todo-form input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--input-bg);
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .todo-form input:focus {
+            border-color: var(--primary-green);
+        }
+
+        .add-btn {
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .add-btn:hover {
+            background-color: var(--primary-green);
+        }
+
+        .todo-wrapper {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .todo-item {
+            background-color: var(--input-bg);
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            border: 1px solid var(--border);
+        }
+
+        .btn-hapus {
+            color: #dc3545;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .btn-hapus:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">MyPortfolio</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#todo-section">Todo List</a></li>
+            </ul>
+            <button class="theme-btn" id="themeToggle">🌙 Moon</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <div class="hero-card" id="home">
+            <img src="FotoRizky.jpeg" alt="Logo UIR">
+            <div class="hero-text">
+                <h2>Halo, Rizky Rahmaulana Mahasiswa TI</h2>
+                <p>Web Developer | Informatics Engineering Student at UIR</p>
+            </div>
+        </div>
+
+        <section id="about">
+            <h3 class="section-title">Tentang Saya</h3>
+            <p>Saya adalah mahasiswa Teknik Informatika yang sedang mendalami teknologi pengembangan web khususnya di sisi frontend menggunakan HTML5 dan CSS3.</p>
+        </section>
+
+        <section>
+            <h3 class="section-title">Riwayat Pendidikan</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tahun</th>
+                        <th>Institusi</th>
+                        <th>Jurusan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2020 - 2024</td>
+                        <td>SMKN 01 SUNGAI APIT</td>
+                        <td>Teknik Komputer Jaringan</td>
+                    </tr>
+                    <tr>
+                        <td>2026 - Sekarang</td>
+                        <td>UNIVERSITAS ISLAM RIAU</td>
+                        <td>Teknik Informatika</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contact">
+            <h3 class="section-title">Hubungi Saya</h3>
+            <form action="#" onsubmit="event.preventDefault(); alert('Pesan Anda berhasil dikirim (Simulasi)!');">
+                <div class="form-group">
+                    <label>Nama Lengkap:</label>
+                    <input type="text" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" placeholder="contoh@Gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Pesan:</label>
+                    <textarea rows="3" placeholder="Tulis pesan Anda di sini" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Kirim Pesan</button>
+            </form>
+        </section>
+
+        <section class="todo-section" id="todo-section">
+            <h3>My Tasks</h3>
+            <div class="todo-form">
+                <input type="text" id="inputTugasBaru" placeholder="Tambahkan tugas atau kata baru...">
+                <button class="add-btn" onclick="tambahTugasBaru()">Add</button>
+            </div>
+            <ul class="todo-wrapper" id="wadahDaftarTugas">
+                <li class="todo-item">
+                    <span>Rizky</span>
+                    <button class="btn-hapus" onclick="this.parentElement.remove()">×</button>
+                </li>
+            </ul>
+        </section>
+
+    </div>
+
+    <script>
+        // Logika Fitur 1: Saklar Mode Gelap (Dark Mode)
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            if(document.body.classList.contains('dark-theme')) {
+                themeToggle.innerHTML = "☀️ Sun";
+            } else {
+                themeToggle.innerHTML = "🌙 Moon";
+            }
+        });
+
+        // Logika Fitur 2: Menambah Kata/Tugas Baru ke To-Do List
+        function tambahTugasBaru() {
+            const inputElemen = document.getElementById('inputTugasBaru');
+            const wadahDaftar = document.getElementById('wadahDaftarTugas');
+            const teksTugas = inputElemen.value.trim();
+            
+            if (teksTugas === "") return; // Batalkan jika kosong
+
+            const barisBaru = document.createElement('li');
+            barisBaru.className = 'todo-item';
+            barisBaru.innerHTML = `
+                <span>${teksTugas}</span>
+                <button class="btn-hapus" onclick="this.parentElement.remove()">×</button>
+            `;
+            
+            wadahDaftar.appendChild(barisBaru);
+            inputElemen.value = ""; // Bersihkan kolom input kembali
+        }
+
+        // Menjalankan fungsi Add secara otomatis saat menekan tombol Enter di keyboard
+        document.getElementById('inputTugasBaru').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                tambahTugasBaru();
+            }
+        });
+    </script>
+</body>
+</html>
